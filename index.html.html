@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NGO2You prototype</title>
+<meta name="claude:search" content="Clickable mobile app prototype of NGO2You, a volunteering app. People browse and save NGO opportunities, send a sample application, track its status and edit a volunteer profile.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--page:#c9d3de;--bg:#eef2f6;--card:#fff;--ink:#22303f;--mute:#5d6e82;--soft:#dde5ee;--main:#46627f;--deep:#2f465f;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#0d1218;--bg:#161e28;--card:#202b38;--ink:#e6edf5;--mute:#a3b2c4;--soft:#2b394a;--main:#9dbbda;--deep:#31475f;--on:#10202f}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0d1218;--bg:#161e28;--card:#202b38;--ink:#e6edf5;--mute:#a3b2c4;--soft:#2b394a;--main:#9dbbda;--deep:#31475f;--on:#10202f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--page);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;display:flex;justify-content:center;align-items:center}
+#app{position:relative;width:100%;max-width:400px;height:100%;max-height:820px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:500px){#app{height:95%;border:8px solid var(--deep);border-radius:40px}}
+main{flex:1;overflow-y:auto;padding:24px 20px}
+h1{font-size:24px;line-height:1.25;font-weight:800;margin-bottom:16px}
+h2{font-size:16px;margin:24px 0 10px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;text-align:inherit}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;background:var(--main);color:var(--on);font-weight:600;margin-top:14px;text-align:center}
+.alt{background:var(--soft);color:var(--ink)}
+input,textarea{width:100%;padding:13px 16px;border:0;border-radius:14px;background:var(--card);margin-bottom:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:6px 0 18px;padding:3px}
+.chip{padding:7px 16px;border-radius:20px;background:var(--card);white-space:nowrap}
+.chip.on{background:var(--main);color:var(--on)}
+.cats{display:flex;gap:6px}
+.cats button{flex:1;text-align:center;font-size:12px}
+.pic{width:52px;height:52px;border-radius:16px;background:var(--soft);color:var(--main);display:grid;place-items:center;flex:none;margin:0 auto}
+.cats .pic{margin-bottom:6px}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.open{flex:1;min-width:0;display:flex;gap:12px;align-items:center}
+small,.mute{color:var(--mute)}
+.banner{background:var(--deep);color:#fff;border-radius:24px;padding:22px;margin:16px 0}
+.banner small{color:#d5e0ec}
+.art{height:220px;border-radius:32px;background:linear-gradient(150deg,#7590ab,#2f465f);color:#fff;display:grid;place-items:center;margin-bottom:28px}
+.art svg{width:96px;height:96px;stroke-width:1.2}
+.mid{text-align:center}
+.stats{display:flex;gap:8px;margin:14px 0}
+.stats div{flex:1;background:var(--card);border-radius:14px;padding:10px;text-align:center;font-size:13px}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;background:var(--soft);font-size:12px}
+.line{display:flex;gap:12px;width:100%;background:var(--card);border-radius:14px;padding:14px;margin-top:8px}
+nav{display:flex;background:var(--card);padding:6px 4px}
+nav[hidden]{display:none}
+nav button{flex:1;text-align:center;font-size:11px;color:var(--mute)}
+nav svg{display:block;margin:0 auto 2px}
+nav .on{color:var(--main);font-weight:800}
+.err{font-weight:600;margin-top:8px}
+.top{background:linear-gradient(160deg,#6b86a3,#2f465f);color:#fff;text-align:center;margin:-24px -20px 0;padding:56px 24px 64px}
+.top span{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:24px;background:#ffffff26;margin-bottom:16px}
+.top span svg{width:36px;height:36px}
+.top h1{margin-bottom:4px}
+.sheet{position:relative;background:var(--card);border-radius:24px;padding:24px 18px;margin-top:-32px;box-shadow:0 8px 24px #1b2a3c26}
+label[for]{font-weight:600;font-size:14px}
+.field{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding-left:14px;margin:6px 0 16px;color:var(--main)}
+.field input{background:none;margin:0;color:var(--ink);padding-left:0;min-width:0}
+.field:focus-within{outline:2px solid var(--main)}
+#toast{position:absolute;left:20px;right:20px;top:14px;background:var(--deep);color:#fff;padding:12px;border-radius:14px;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"><main id="m"></main><nav id="n" aria-label="Main"></nav><div id="toast" role="status" hidden></div></div>
+<script>
+const P={phone:'M7 3h10v18H7zM11 18h2',box:'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',horn:'M3 10v4h4l10 5V5L7 10zM7 14l2 6',heart:'M12 20S4 15 4 9a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z',cal:'M4 6h16v15H4zM4 11h16M8 3v5M16 3v5',laptop:'M5 5h14v11H5zM2 20h20',home:'M4 11l8-7 8 7v9H4z',find:'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5',list:'M6 4h12v17H6zM9 9h6M9 13h6',user:'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-8 15-8 16 0',pin:'M12 21S5 14 5 9a7 7 0 0114 0c0 5-7 12-7 12zM12 7v4',check:'M5 13l4 4L19 7',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const O=[
+['Humanitarian Donation Packing Programme','Mercy Malaysia','Kuala Lumpur','18 Jan 2027 (Mon)','Donation','box','Help us sort and pack essential items for communities in Gaza. Together, we can bring hope.'],
+['Humanitarian Awareness Campaign','Mercy Malaysia','Kuala Lumpur','18 Jan 2027 (Mon)','Awareness','horn','Share information about humanitarian needs with the public.'],
+['Fundraising Programme','MAF Malaysia','Selangor','20 Jan 2027 (Wed)','Fundraising','heart','Help run fundraising activities and welcome supporters.'],
+['Event Support Volunteer','Islamic Relief Malaysia','Penang','25 Jan 2027 (Mon)','Event','cal','Help with registration, setup and guiding visitors.'],
+['Awareness Campaign','Islamic Relief Malaysia','Penang','25 Jan 2027 (Mon)','Awareness','horn','Help spread the word about current campaigns.']];
+const C=['All','Donation','Fundraising','Awareness','Event','Admin & Digital'];
+let saved=new Set([0,2,4]),apps={2:'Accepted'},view='home',id=0,cat='All',q='',status='All',back='home',edit=false,out=true,slide=0,timer;
+let me={name:'Aisya Amelin',email:'aisyamelin@gmail.com',skills:'Communication, Writing, Event Planning',when:'Weekends & School Holidays'};
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const btn=(a,t,c='btn')=>`<button class="${c}" data-a="${a}">${t}</button>`;
+const chips=(list,cur,k)=>`<div class="chips">${list.map(x=>btn(k+':'+x,x,'chip'+(x==cur?' on':''))).join('')}</div>`;
+const mark=i=>`<button data-a="save:${i}" aria-label="Save" aria-pressed="${saved.has(i)}" style="color:var(--main)">${ic('heart').replace('<path',saved.has(i)?'<path style="fill:currentColor"':'<path')}</button>`;
+const card=(i,s)=>{const o=O[i];return `<div class="card"><button class="open" data-a="open:${i}"><span class="pic">${ic(o[5])}</span><span><b>${o[0]}</b><br><small>${o[1]}<br>${o[2]}, ${o[3].slice(0,6)}</small>${s?` <span class="tag">${s}</span>`:''}</span></button>${mark(i)}</div>`};
+const S=[['heart','Small acts, real change','Find volunteering opportunities from NGOs across Malaysia.'],['find','Find what suits you','Browse by interest, then apply in a few taps.']];
+const match=()=>O.map((o,i)=>i).filter(i=>(cat=='All'||O[i][4]==cat)&&(O[i][0]+O[i][1]).toLowerCase().includes(q.toLowerCase()));
+const list=a=>a.length?a.map(i=>card(i)).join(''):'<p class="mute">No opportunities match. Try another category or search.</p>';
+const V={
+login:()=>slide<2?`<div class="mid"><div class="art">${ic(S[slide][0])}</div><h1>${S[slide][1]}</h1><p class="mute">${S[slide][2]}</p>${btn('slide',slide?'Get started':'Next')}</div>`:`<div class="top"><span>${ic('heart')}</span><h1>Welcome to NGO2You</h1><p>Tell us who you are to get started.</p></div><div class="sheet"><label for="nm">Your name</label><div class="field">${ic('user')}<input id="nm" autocomplete="name" placeholder="e.g. Aisya Amelin"></div><label for="tel">Phone number</label><div class="field">${ic('phone')}<input id="tel" type="tel" autocomplete="tel" placeholder="e.g. 012-345 6789"></div><p class="err" id="er" role="alert"></p>${btn('login','Continue')}</div>`,
+home:()=>`<p class="mute">Hello, ${esc(me.name.split(' ')[0])}</p><h1>NGO2You</h1><input id="hs" placeholder="Search opportunities, then press Enter" aria-label="Search"><div class="banner"><h2 style="margin:0">Make a difference</h2><small>Give a few hours to your community.</small></div><h2>Categories</h2><div class="cats">${[['Donation','box','Donation'],['Fundraising','heart','Fundraise'],['Awareness','horn','Awareness'],['Event','cal','Events'],['Admin & Digital','laptop','Digital']].map(c=>btn('cat:'+c[0],`<span class="pic">${ic(c[1])}</span>${c[2]}`,'')).join('')}</div><h2>Featured</h2>${card(0)}${btn('go:explore','See all opportunities','btn alt')}`,
+explore:()=>`<h1>Explore opportunities</h1><input id="s" value="${esc(q)}" placeholder="Search by activity or NGO" aria-label="Search">${chips(C,cat,'cat')}<div id="res">${list(match())}</div>`,
+detail:()=>{const o=O[id];return `<div style="display:flex;justify-content:space-between;margin-bottom:12px"><button data-a="go:${back}" aria-label="Back">${ic('back')}</button>${mark(id)}</div><div class="art" style="height:150px;margin:0 0 18px">${ic(o[5])}</div><h1 style="margin:0">${o[0]}</h1><p class="mute">${o[1]}</p><div class="stats"><div>${ic('cal')}<br>${o[3].slice(0,6)}</div><div>${ic('pin')}<br>${o[2]}</div><div>${ic('user')}<br>Age 16+</div></div><h2>About</h2><p>${o[6]}</p><p class="mute">${o[3]}, 9:00 AM to 1:00 PM. Volunteers should be willing to contribute time.</p>${apps[id]?btn('go:apps',`Applied: ${apps[id]}. View applications`):btn('go:form','Apply now')}`},
+form:()=>`<h1>Volunteer application</h1><div class="card"><b>${O[id][0]}</b><br><small>${O[id][1]}</small></div><h2>Personal information</h2><input id="fn" placeholder="Full name" aria-label="Full name"><input id="fe" type="email" placeholder="Email address" aria-label="Email"><input id="fp" type="tel" placeholder="Phone number" aria-label="Phone"><h2>Skills and experience</h2><textarea id="fs" placeholder="e.g. Packing, communication" aria-label="Skills"></textarea><h2>Availability</h2><input id="fd" type="date" aria-label="Available date"><label><input id="fc" type="checkbox" style="width:auto"> I confirm that the information is correct.</label><p class="err" id="er" role="alert"></p>${btn('send','Submit application')}${btn('go:detail','Cancel','btn alt')}`,
+done:()=>`<div style="text-align:center"><div class="art">${ic('check')}</div><h1>Application submitted successfully!</h1><p>Your volunteering application has been received.</p><h2>${O[id][0]}</h2><span class="tag">Pending</span>${btn('go:apps','View my applications')}${btn('go:home','Back to home','btn alt')}</div>`,
+apps:()=>{const a=Object.keys(apps).filter(i=>status=='All'||apps[i]==status);return `<h1>My applications</h1>${chips(['All','Pending','Accepted','Rejected'],status,'status')}${a.map(i=>card(+i,apps[i])).join('')||'<p class="mute">No applications with this status.</p>'}`},
+saved:()=>`<h1>Saved</h1>${chips(C.slice(0,4),cat,'cat2')}${list([...saved].filter(i=>cat=='All'||O[i][4]==cat))}`,
+profile:()=>edit?`<h1>Edit profile</h1>${Object.keys(me).map(k=>`<label>${{name:'Name',email:'Email',skills:'Skills and interests',when:'Availability'}[k]}<input id="p-${k}" value="${esc(me[k])}"></label>`).join('')}${btn('keep','Save changes')}`:`<div class="mid"><span class="pic" style="width:84px;height:84px;border-radius:50%">${ic('user')}</span><h1 style="margin:10px 0 0">${esc(me.name)}</h1><small>${esc(me.email)}<br>Age 20, Malaysia</small></div><h2>Skills and interests</h2><p>${esc(me.skills)}</p><h2>Preferred categories</h2><p>Awareness campaigns, event assistance</p><h2>Availability</h2><p>${esc(me.when)}</p>${[['edit','Edit profile'],['soon','Account settings'],['soon','Help and support'],['logout','Log out']].map(x=>btn(x[0],`<span style="flex:1">${x[1]}</span>${ic('next')}`,'line')).join('')}<p class="err" id="er" role="status"></p>`};
+const tabs=[['home','home','Home'],['explore','find','Explore'],['apps','list','Applications'],['saved','heart','Saved'],['profile','user','Profile']];
+function draw(top){const y=$('#m').scrollTop;$('#m').innerHTML=V[out?'login':view]();$('#n').hidden=out;$('#m').scrollTop=top?0:y;$('#n').innerHTML=tabs.map(t=>btn('go:'+t[0],`${ic(t[1])}${t[2]}`,view==t[0]?'on':'')).join('')}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,1600)}
+function go(v){if(['explore','saved'].includes(v)&&view!=v&&view!='detail')cat='All';view=v;edit=false;draw(true)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,x]=b.dataset.a.split(':');
+if(a=='slide'){slide++;return draw(true)}
+if(a=='go')return go(x);
+if(a=='open'){back=view;id=+x;return go('detail')}
+if(a=='save'){saved.has(+x)?saved.delete(+x):saved.add(+x);toast(saved.has(+x)?'Added to Saved':'Removed from Saved')}
+if(a=='cat'){cat=x;if(view!='explore'){q='';view='explore';return draw(true)}}
+if(a=='cat2')cat=x;
+if(a=='status')status=x;
+if(a=='send'){const ok=['#fn','#fe','#fp','#fd'].every(s=>$(s).value.trim())&&$('#fe').checkValidity()&&$('#fc').checked;
+if(!ok){$('#er').textContent='Enter your name, a valid email, phone number and date, then tick the box.';$('#er').scrollIntoView();return}
+apps[id]='Pending';status='All';return go('done')}
+if(a=='soon'){$('#er').textContent='This screen isn’t in the wireframe yet.';$('#er').scrollIntoView();return}
+if(a=='edit')edit=true;
+if(a=='keep'){for(const k in me)me[k]=$('#p-'+k).value.trim()||me[k];edit=false}
+if(a=='logout'){out=true,slide=0,timer;return draw(true)}
+if(a=='login'){const nm=$('#nm').value.trim();if(!nm){$('#er').textContent='Enter your name.';return}const d=$('#tel').value.replace(/[\s()+-]/g,'');if(!/^\d{9,12}$/.test(d)){$('#er').textContent='Enter a valid phone number, such as 012-345 6789.';return}me.name=nm;out=false;view='home';return draw(true)}
+draw()});
+document.addEventListener('input',e=>{if(e.target.id=='s'){q=e.target.value;$('#res').innerHTML=list(match())}});
+document.addEventListener('keydown',e=>{if(['nm','tel'].includes(e.target.id)&&e.key=='Enter')return $('[data-a=login]').click();if(e.target.id=='hs'&&e.key=='Enter'){q=e.target.value;cat='All';view='explore';draw(true)}});
+draw(true);
+</script>
+</body>
+</html>
